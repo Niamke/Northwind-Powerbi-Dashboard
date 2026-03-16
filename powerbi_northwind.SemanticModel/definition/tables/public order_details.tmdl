@@ -1,0 +1,61 @@
+table 'public order_details'
+	lineageTag: 5ca16627-dd4d-43e6-b55c-80e249f6143b
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6976fe39-b679-4083-ae5f-865d8149c2d0
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: eb3c0851-018b-482d-892f-0efbdeff31e6
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: f718c3af-e716-4934-bbe5-faf75f5f954e
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: ce3b914c-dd3c-4022-96d0-3740e5633b6c
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount
+		dataType: double
+		lineageTag: 0582edd6-2d83-4dfc-bd80-c05b81777749
+		summarizeBy: sum
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public order_details' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "Northwind"),
+				    public_order_details = Source{[Schema="public",Item="order_details"]}[Data]
+				in
+				    public_order_details
+
+	annotation PBI_ResultType = Table
+

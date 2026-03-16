@@ -1,0 +1,102 @@
+table 'public customers'
+	lineageTag: 2089e8c9-95fd-4f45-b413-beef3e5378d7
+
+	column customer_id
+		dataType: string
+		lineageTag: 0b953591-6f4d-41bf-a918-37798d4df264
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: b51459ff-a31c-4596-9114-4b6b63b7369c
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_name
+		dataType: string
+		lineageTag: 50d6974d-2a07-4cba-a997-ac2336d2e4c8
+		summarizeBy: none
+		sourceColumn: contact_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_title
+		dataType: string
+		lineageTag: 78053764-06fb-4ec5-b450-2d18ba50ef9d
+		summarizeBy: none
+		sourceColumn: contact_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column address
+		dataType: string
+		lineageTag: f7c16da9-4c3d-46b4-995d-70e7662044a4
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 02819331-fffc-40e9-9fa8-c464c559d73b
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: ff28ea72-122a-4ec1-82cb-cbf287dbddfd
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: eb63f3f6-856e-439a-b50b-5bd73346617a
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: b82130cf-ebd1-4db9-ad11-6af7aa20f664
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: 7cbd7cab-c106-41e9-90a0-46aecedef16e
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column fax
+		dataType: string
+		lineageTag: ad5be3ec-6fff-4ff0-a862-0091bf84f4c7
+		summarizeBy: none
+		sourceColumn: fax
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public customers' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "Northwind"),
+				    public_customers = Source{[Schema="public",Item="customers"]}[Data]
+				in
+				    public_customers
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,168 @@
+table 'public employees'
+	lineageTag: 6c45c0a0-7098-48bb-8de2-582d4171d0c8
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 50675109-cfe0-4308-8726-d000bcf6073a
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: 670f453c-a253-4154-94ba-75741b27bbfe
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: d613a711-067c-4877-9c68-4be5b0cc1cf4
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 66e4c52e-c5c4-4253-b219-ad7af56657d4
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column title_of_courtesy
+		dataType: string
+		lineageTag: 18f1bbd3-89f5-4de2-ba65-aa65808ba90c
+		summarizeBy: none
+		sourceColumn: title_of_courtesy
+
+		annotation SummarizationSetBy = Automatic
+
+	column birth_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f1d3077e-736a-4b9a-9846-814d3dad4b93
+		summarizeBy: none
+		sourceColumn: birth_date
+
+		variation Variation
+			isDefault
+			relationship: 4baf4277-9f6c-44fc-b3a4-37a720006c59
+			defaultHierarchy: LocalDateTable_0fab2aa2-1467-4c36-88d3-1e296e6913d7.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hire_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a544c24f-8eb4-4be1-b3bc-2bb98b81a688
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		variation Variation
+			isDefault
+			relationship: af44c100-2e5f-4a8f-8912-33a648f11632
+			defaultHierarchy: LocalDateTable_756ec704-c32e-40fb-a963-a885fddc61c3.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column address
+		dataType: string
+		lineageTag: 4403aeb0-507c-42cb-b6de-2481d51c9266
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 2959404d-1cb5-4372-9ae5-ef433268f87f
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 1377c715-ca1a-475b-af2c-713dd63798e5
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: abd16962-4607-4b4e-98c7-21c3a854611e
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: ebc9b4e4-2fa8-4e8b-8343-3b6420a3b782
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_phone
+		dataType: string
+		lineageTag: c78d6106-638a-4d9a-bfa9-fde717beb97f
+		summarizeBy: none
+		sourceColumn: home_phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column extension
+		dataType: string
+		lineageTag: 7c395ce0-881d-41cc-abd1-35f20f2eb3d8
+		summarizeBy: none
+		sourceColumn: extension
+
+		annotation SummarizationSetBy = Automatic
+
+	column notes
+		dataType: string
+		lineageTag: 4aa178ad-4b03-424a-bc59-0d835466508c
+		summarizeBy: none
+		sourceColumn: notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column reports_to
+		dataType: int64
+		formatString: 0
+		lineageTag: f5a715c8-797f-4c18-96aa-32f7b58abbc2
+		summarizeBy: sum
+		sourceColumn: reports_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column photo_path
+		dataType: string
+		lineageTag: 857da8b4-3309-42ed-98cc-ee491f3576fd
+		summarizeBy: none
+		sourceColumn: photo_path
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public employees' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "Northwind"),
+				    public_employees = Source{[Schema="public",Item="employees"]}[Data]
+				in
+				    public_employees
+
+	annotation PBI_ResultType = Table
+

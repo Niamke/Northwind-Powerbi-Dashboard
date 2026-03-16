@@ -1,0 +1,91 @@
+relationship 18e861c4-f41e-421b-9ec5-6499768365ef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public orders'.required_date
+	toColumn: LocalDateTable_c5cf5dfd-863a-4a20-83f6-1dd0be1e20f4.Date
+
+relationship b5d15a45-beb4-4b75-8b0f-b58e4d38521b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public orders'.shipped_date
+	toColumn: LocalDateTable_f8ef65a4-87e0-4682-87aa-58cf81ac7432.Date
+
+relationship 4baf4277-9f6c-44fc-b3a4-37a720006c59
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public employees'.birth_date
+	toColumn: LocalDateTable_0fab2aa2-1467-4c36-88d3-1e296e6913d7.Date
+
+relationship af44c100-2e5f-4a8f-8912-33a648f11632
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public employees'.hire_date
+	toColumn: LocalDateTable_756ec704-c32e-40fb-a963-a885fddc61c3.Date
+
+relationship 33dec564-d8d3-446d-840d-0a35393ed127
+	fromColumn: 'public order_details'.order_id
+	toColumn: 'public orders'.order_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship d1d0ca53-79fd-4b71-a928-eaaf464601bf
+	fromColumn: 'public order_details'.product_id
+	toColumn: 'public products'.product_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 07e47345-2174-4498-833a-404268ad9c5b
+	fromColumn: 'public orders'.customer_id
+	toColumn: 'public customers'.customer_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship a683f3bf-e494-4bff-b5b9-c466eed675e9
+	fromColumn: 'public orders'.employee_id
+	toColumn: 'public employees'.employee_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 25b8642f-eafb-4295-af0b-e239bd23878c
+	fromColumn: 'public orders'.ship_via
+	toColumn: 'public shippers'.shipper_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship f8a143ea-af9b-4c1f-9580-a1c0d8a2ee28
+	fromColumn: 'public products'.category_id
+	toColumn: 'public categories'.category_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship af6e2429-1da0-4dd1-810d-bde347baac1a
+	fromColumn: 'public products'.supplier_id
+	toColumn: 'public suppliers'.supplier_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9a4df7cb-6a40-4756-a3f8-7e91421839f4
+	fromColumn: 'public territories'.region_id
+	toColumn: 'public region'.region_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship caf8d6b9-3315-4c1e-93ac-ffafd8d51f89
+	fromColumn: 'public employee_territories'.employee_id
+	toColumn: 'public employees'.employee_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship a2670598-3cbc-45c7-b54b-da8ae0a7698c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'public employee_territories'.territory_id
+	toColumn: 'public territories'.territory_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 33ecb9c5-530a-4c3d-b50f-a8566e40cdf0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendrier.Date
+	toColumn: LocalDateTable_143503db-ae94-4050-be3f-2217851e90b4.Date
+
+relationship 87bdf91f-e159-d411-423b-88b3926b34c9
+	fromColumn: 'public orders'.order_date
+	toColumn: Calendrier.Date
+

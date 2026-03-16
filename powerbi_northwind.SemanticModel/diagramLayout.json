@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1211.199951171875,
+        "y": 539.20001220703125
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "public categories",
+          "nodeLineageTag": "979a407e-4074-4e8d-9cc0-4fde06b6c447",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1440.7666766204168,
+            "y": -10.275818706628115
+          },
+          "nodeIndex": "public customers",
+          "nodeLineageTag": "2089e8c9-95fd-4f45-b413-beef3e5378d7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 335.5216051330774,
+            "y": -35.16316789584539
+          },
+          "nodeIndex": "public employee_territories",
+          "nodeLineageTag": "447973c5-9c0c-4521-b5d2-0d03655acd0f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2027.4068258154753,
+            "y": 343.50374058590774
+          },
+          "nodeIndex": "public employees",
+          "nodeLineageTag": "6c45c0a0-7098-48bb-8de2-582d4171d0c8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1182.409684967065,
+            "y": 667.34552159425834
+          },
+          "nodeIndex": "public order_details",
+          "nodeLineageTag": "5ca16627-dd4d-43e6-b55c-80e249f6143b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1667.5584905570552,
+            "y": 343.41265702536475
+          },
+          "nodeIndex": "public orders",
+          "nodeLineageTag": "33d4a8f7-6f8f-4363-a6c8-5d2adf3cdd48",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1154.6878651887969,
+            "y": 223.03788436378835
+          },
+          "nodeIndex": "public products",
+          "nodeLineageTag": "eb70a917-aaaa-4417-ae9d-2ba9265d417e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 904.041757740274,
+            "y": 44.19193271598283
+          },
+          "nodeIndex": "public region",
+          "nodeLineageTag": "bbfe07e6-a78d-4dbc-a218-b2818a73f8d9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1829.93652208829,
+            "y": 138.44881032761634
+          },
+          "nodeIndex": "public shippers",
+          "nodeLineageTag": "3f5d7a92-c362-4c20-bda1-69a5f1666595",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 868.07520915304087,
+            "y": 677.15373240232316
+          },
+          "nodeIndex": "public suppliers",
+          "nodeLineageTag": "70f0dcbb-3076-4da3-9ce2-75ec8977b7fb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 619.80129208606036,
+            "y": -17.453358933895515
+          },
+          "nodeIndex": "public territories",
+          "nodeLineageTag": "13dc1cbe-2bba-450c-bd84-e01d030064d6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1902.0069234717253,
+            "y": 677.57686620116158
+          },
+          "nodeIndex": "public us_states",
+          "nodeLineageTag": "14197152-1c75-4f5c-85a2-244ed683649a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2206.4068258154753,
+            "y": 236.17686848997994
+          },
+          "nodeIndex": "_mesure",
+          "nodeLineageTag": "10a17dc7-bc5f-47b0-8b4d-dbdb721b7ec4",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1648.4068258154753,
+            "y": 831.57686620116158
+          },
+          "nodeIndex": "Calendrier",
+          "nodeLineageTag": "723c0431-6402-4aa9-ae52-872c84ab7eb3",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

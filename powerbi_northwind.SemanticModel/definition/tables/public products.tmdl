@@ -1,0 +1,103 @@
+table 'public products'
+	lineageTag: eb70a917-aaaa-4417-ae9d-2ba9265d417e
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 78a3786f-9dd7-4b32-8657-29f75f9a78ee
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 730b421c-f871-402e-b61b-55d31f1f2904
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 62354660-3746-4b0a-9cad-99dc50ecf96b
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b9c3f38-7bad-4ea8-9921-c19bc315733d
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_per_unit
+		dataType: string
+		lineageTag: 9df319ca-a173-4e8a-a758-165571489eec
+		summarizeBy: none
+		sourceColumn: quantity_per_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 461db2e0-22f4-4c96-bd23-9889b5f7ea28
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column units_in_stock
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cb00701-3369-4529-b5d5-b3249cf46f14
+		summarizeBy: sum
+		sourceColumn: units_in_stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_on_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 78aeec3f-c925-482f-aefb-29105d2d1a3d
+		summarizeBy: sum
+		sourceColumn: units_on_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column reorder_level
+		dataType: int64
+		formatString: 0
+		lineageTag: fa1c01ef-1237-40ce-b44b-23be9f926df0
+		summarizeBy: sum
+		sourceColumn: reorder_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column discontinued
+		dataType: int64
+		formatString: 0
+		lineageTag: f65b6641-69aa-4144-8d9a-2739f3e4d9a9
+		summarizeBy: sum
+		sourceColumn: discontinued
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public products' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "Northwind"),
+				    public_products = Source{[Schema="public",Item="products"]}[Data]
+				in
+				    public_products
+
+	annotation PBI_ResultType = Table
+

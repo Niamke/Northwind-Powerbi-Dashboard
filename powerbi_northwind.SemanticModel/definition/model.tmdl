@@ -1,0 +1,37 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public order_details","public orders","public products","public region","public employees","public customers","public categories","public employee_territories","public shippers","public suppliers","public territories","public us_states","_mesure"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public order_details'
+ref table 'public orders'
+ref table DateTableTemplate_9966a750-45e9-4177-a621-07e855c5e31e
+ref table LocalDateTable_c5cf5dfd-863a-4a20-83f6-1dd0be1e20f4
+ref table LocalDateTable_f8ef65a4-87e0-4682-87aa-58cf81ac7432
+ref table 'public products'
+ref table 'public region'
+ref table 'public employees'
+ref table LocalDateTable_0fab2aa2-1467-4c36-88d3-1e296e6913d7
+ref table LocalDateTable_756ec704-c32e-40fb-a963-a885fddc61c3
+ref table 'public customers'
+ref table 'public categories'
+ref table 'public employee_territories'
+ref table 'public shippers'
+ref table 'public suppliers'
+ref table 'public territories'
+ref table 'public us_states'
+ref table _mesure
+ref table Calendrier
+ref table LocalDateTable_143503db-ae94-4050-be3f-2217851e90b4
+
+ref cultureInfo fr-FR
+

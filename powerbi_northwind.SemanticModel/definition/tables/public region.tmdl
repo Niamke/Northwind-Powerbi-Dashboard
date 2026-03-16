@@ -1,0 +1,31 @@
+table 'public region'
+	lineageTag: bbfe07e6-a78d-4dbc-a218-b2818a73f8d9
+
+	column region_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 86e5f4c2-dc4b-4333-903d-2b31591e3bf7
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_description
+		dataType: string
+		lineageTag: 67108980-c6ea-48bb-88cf-58eb709195a4
+		summarizeBy: none
+		sourceColumn: region_description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public region' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "Northwind"),
+				    public_region = Source{[Schema="public",Item="region"]}[Data]
+				in
+				    public_region
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,39 @@
+table 'public categories'
+	lineageTag: 979a407e-4074-4e8d-9cc0-4fde06b6c447
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 18e0d37d-bdc2-45e9-ae37-5c9b14d619e3
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: 2542fd93-5156-42d1-97e6-5943266b031b
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 49e7dc38-f790-416e-8bfb-9623cc91f384
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public categories' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "Northwind"),
+				    public_categories = Source{[Schema="public",Item="categories"]}[Data]
+				in
+				    public_categories
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,39 @@
+table 'public shippers'
+	lineageTag: 3f5d7a92-c362-4c20-bda1-69a5f1666595
+
+	column shipper_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 01fc5498-98a4-47cd-8358-e6ae7815e0c7
+		summarizeBy: none
+		sourceColumn: shipper_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: 0047d313-3a9c-41ed-bbf6-a409f7a0bd40
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: 4b97e590-49c2-49f1-a39c-7efd722900c4
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public shippers' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "Northwind"),
+				    public_shippers = Source{[Schema="public",Item="shippers"]}[Data]
+				in
+				    public_shippers
+
+	annotation PBI_ResultType = Table
+

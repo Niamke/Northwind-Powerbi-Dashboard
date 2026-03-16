@@ -1,0 +1,96 @@
+table Calendrier
+	lineageTag: 723c0431-6402-4aa9-ae52-872c84ab7eb3
+
+	column Date
+		formatString: General Date
+		lineageTag: 21c16c94-0c31-4a2b-86f0-7c69e1eda106
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 33ecb9c5-530a-4c3d-b50f-a8566e40cdf0
+			defaultHierarchy: LocalDateTable_143503db-ae94-4050-be3f-2217851e90b4.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		formatString: 0
+		lineageTag: 18c112f2-a7bb-4408-9ab9-8447a86eb11c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Année]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mois Num'
+		formatString: 0
+		lineageTag: cad0916c-add9-4076-93da-544b892ea5f6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mois Num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		lineageTag: f3c7eda3-c595-4db0-ab3a-bfe472d00891
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Jour
+		formatString: 0
+		lineageTag: e4a95534-f7bf-4f47-8189-0d676c5453f8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Jour]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Jour de la semaine'
+		lineageTag: 5ae8ede2-476e-4e17-8cf7-2055c81dcc16
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Jour de la semaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 6aa5bf51-372c-4575-91de-cac5a7f0a010
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnnéeMois
+		lineageTag: d68d359a-fb79-4bd9-8e08-f3be968db659
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnnéeMois]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendrier = calculated
+		mode: import
+		source =
+				
+				VAR MinDate = MIN('public orders'[order_date])
+				VAR MaxDate = MAX('public orders'[order_date])
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( MinDate, MaxDate ),
+				    "Année", YEAR ( [Date] ),
+				    "Mois Num", MONTH ( [Date] ),
+				    "Mois", FORMAT ( [Date], "MMMM" ),
+				    "Jour", DAY ( [Date] ),
+				    "Jour de la semaine", FORMAT ( [Date], "dddd" ),
+				    "Trimestre", "T" & QUARTER ( [Date] ),
+				    "AnnéeMois", FORMAT ( [Date], "YYYY-MM" )
+				)
+
+	annotation PBI_Id = 5794c677dc604df69edf7c3955fcc118
+

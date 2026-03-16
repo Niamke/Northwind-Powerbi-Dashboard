@@ -1,0 +1,39 @@
+table 'public territories'
+	lineageTag: 13dc1cbe-2bba-450c-bd84-e01d030064d6
+
+	column territory_id
+		dataType: string
+		lineageTag: 452442e9-4270-4f6e-9f7d-99bafa60ff05
+		summarizeBy: none
+		sourceColumn: territory_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column territory_description
+		dataType: string
+		lineageTag: c0245cc5-e389-4b54-8264-fcc5106e1543
+		summarizeBy: none
+		sourceColumn: territory_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4267a392-d01a-4e05-bd8b-84eb0bb2cc83
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public territories' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "Northwind"),
+				    public_territories = Source{[Schema="public",Item="territories"]}[Data]
+				in
+				    public_territories
+
+	annotation PBI_ResultType = Table
+

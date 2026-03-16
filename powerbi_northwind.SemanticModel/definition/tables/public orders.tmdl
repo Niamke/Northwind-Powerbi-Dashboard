@@ -1,0 +1,150 @@
+table 'public orders'
+	lineageTag: 33d4a8f7-6f8f-4363-a6c8-5d2adf3cdd48
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 41070120-04a5-4b08-9208-0f0d31b0c5ee
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 1baaaab4-1d75-4f77-898c-db76711d81b3
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a20dccf7-e25c-4786-88ed-568b85866150
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e7c0a72d-569e-4e3e-9511-094b1645e272
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column required_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 28d1111c-4131-4f07-b55f-2392252644c9
+		summarizeBy: none
+		sourceColumn: required_date
+
+		variation Variation
+			isDefault
+			relationship: 18e861c4-f41e-421b-9ec5-6499768365ef
+			defaultHierarchy: LocalDateTable_c5cf5dfd-863a-4a20-83f6-1dd0be1e20f4.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shipped_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: eef7de5a-0355-46e4-86f2-c0f1d6a05aa8
+		summarizeBy: none
+		sourceColumn: shipped_date
+
+		variation Variation
+			isDefault
+			relationship: b5d15a45-beb4-4b75-8b0f-b58e4d38521b
+			defaultHierarchy: LocalDateTable_f8ef65a4-87e0-4682-87aa-58cf81ac7432.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ship_via
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ec74b17-b8e8-4335-a000-a80ed2bbe903
+		summarizeBy: none
+		sourceColumn: ship_via
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight
+		dataType: double
+		lineageTag: b4ae9437-cb31-4e4e-95cc-db33ad665d94
+		summarizeBy: sum
+		sourceColumn: freight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ship_name
+		dataType: string
+		lineageTag: bd3575c5-b443-4839-b2b2-22151e87dfe8
+		summarizeBy: none
+		sourceColumn: ship_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_address
+		dataType: string
+		lineageTag: 64651ba6-00da-410f-bed7-a2dfd752960f
+		summarizeBy: none
+		sourceColumn: ship_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_city
+		dataType: string
+		lineageTag: 1523f4a8-672a-4849-90eb-033d2edc7b4c
+		summarizeBy: none
+		sourceColumn: ship_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_region
+		dataType: string
+		lineageTag: ab6a7aa6-affd-493a-b414-d14cbe67cfcd
+		summarizeBy: none
+		sourceColumn: ship_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_postal_code
+		dataType: string
+		lineageTag: 0373dec8-2005-41b2-81fe-b41ffdac99c7
+		summarizeBy: none
+		sourceColumn: ship_postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_country
+		dataType: string
+		lineageTag: 13e9a9ba-4e2e-4621-afc4-3587fe4d2325
+		summarizeBy: none
+		sourceColumn: ship_country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public orders' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "Northwind"),
+				    public_orders = Source{[Schema="public",Item="orders"]}[Data]
+				in
+				    public_orders
+
+	annotation PBI_ResultType = Table
+

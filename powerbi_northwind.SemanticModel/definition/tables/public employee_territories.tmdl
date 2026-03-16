@@ -1,0 +1,31 @@
+table 'public employee_territories'
+	lineageTag: 447973c5-9c0c-4521-b5d2-0d03655acd0f
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f8af1c7-0ba4-42d7-9de0-81f268f0a492
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column territory_id
+		dataType: string
+		lineageTag: 5abc7c49-9eec-4035-964f-f28e4086755d
+		summarizeBy: none
+		sourceColumn: territory_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public employee_territories' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "Northwind"),
+				    public_employee_territories = Source{[Schema="public",Item="employee_territories"]}[Data]
+				in
+				    public_employee_territories
+
+	annotation PBI_ResultType = Table
+
